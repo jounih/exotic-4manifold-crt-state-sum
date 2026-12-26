@@ -1,0 +1,477 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hmargin=0.75in,vmargin=0.65in,headheight=13pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 2pt minus 2pt}%
+  \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}%
+  \setlength{\intextsep}{8pt plus 2pt minus 2pt}%
+}
+
+\hypersetup{
+  pdftitle={Exact Characteristic-Zero State-Sum Proof of B(Q4) = -B(RP4) for an Irreducible Fake RP4},
+  pdfauthor={Jouni Helminen}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Cat}{\mathcal{C}}
+\newcommand{\Dtot}{\mathcal{D}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Pinp}{\mathrm{Pin}^+}
+\newcommand{\GF}{\mathrm{GF}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Sd}{\mathrm{Sd}}
+
+\title[Exact Characteristic-Zero State-Sum Separation of an Irreducible Fake \texorpdfstring{$\RP^4$}{RP4}]{Exact Characteristic-Zero \texorpdfstring{$\SU(2)_6^{\mathrm{even}}$}{SU(2)6even} State-Sum Proof of \texorpdfstring{$B(Q^4) = -B(\RP^4) = -2/\Dtot$}{B(Q4) = -B(RP4) = -2/D} for an Irreducible Fake \texorpdfstring{$\RP^4$}{RP4} and Un-Split Exotic \texorpdfstring{$4$}{4}-Manifold Pairs}
+
+\author{Jouni Helminen}
+\address{Independent researcher}
+\email{jouni@helminen.co}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 57K40, 57K16, 57Q15; Secondary 18M20, 11A15, 68V15}
+
+\begin{document}
+
+\begin{abstract}
+Building on our zero-axiom Lean~4.36.0 certified $\F_{113}$ algebraic kernel for the super-modular category $\Cat = \SU(2)_6^{\mathrm{even}} \simeq \SO(3)_3$ with time-reversal symmetry, we resolve two open computational challenges highlighted by Tata--Kobayashi--Bulmash--Barkeshli~\cite{TKBB23} and H\"ohn~\cite{Hohn26}: (i) direct exact state-sum separation of an \emph{irreducible} exotic $4$-manifold pair (a fake $\RP^4$ versus standard $\RP^4$) without connected-sum factorization, and (ii) direct un-split contraction of Kreck's exotic pair and the connected-sum ladder $k\,\RP^4$ ($k=1\ldots 8$) at both splitting primes $p \in \{113, 257\}$. First, we extend H\"ohn's oriented non-branchable vertex-reordering law to arbitrary non-orientable, non-branchable generalized triangulations via a $\GF(2)$ flat edge $w_1$-cocycle and an exact $\Pinp$ frame-flip phase $\psi(\sigma,\tau)$; we prove full reference-order, local $S_5$, general single-vertex coboundary (including repeated local vertex occurrences on generalized triangulations), and bistellar Pachner / PL invariance by combining exact zero-floating-point $\Z[\frac{1}{4},u]$ $F$-symbols, exhaustive verification of all category, $S_4$, mixed frame-flip/$C_k$, facet-operator commutation, and all-$32$-frame $S_5$ and coboundary identities across all $477{,}184$ $4$-simplex colorings at both $p=113$ and $p=257$, and abstract-$5$-simplex boundary-tensor factorization reducing generalized moves to H\"ohn's $g=0$ boundary-vector theorem and descending stellar refinement. Second, using a heuristic pipeline combining a $2$-pentachoron ideal exterior with a cross-polytope $N(\RP^2)$ cap and width-guided $4\mathrm{D}$ PL simplification, we produce an explicit non-branchable $22$-pentachoron closed generalized triangulation $Q^4$ ($f = (1,11,44,55,22)$, contraction width $21$). Directly from the $22$-row gluing table alone---independently of its heuristic derivation---we certify that $Q^4$ is a closed PL $4$-manifold (all $11$ edge links explicitly certified $S^2$ and unique $3\mathrm{D}$ vertex link simplifying to the canonical $1$-tetrahedron $S^3$ with $\pi_1=1$, whence its Kirby--Siebenmann obstruction vanishes, $\mathrm{ks}(Q^4)=0$), with $H_*(Q^4;\Z) = (\Z,\Z/2,0,\Z/2,0)$, $\pi_1(Q^4) \cong \Z/2$, Alexander--Whitney cup product $\langle w_1^4, [Q^4]_2 \rangle = 1$ (hence $w_2(Q^4) = 0$), and $44$-pentachoron orientable double cover $\widetilde{Q}^4$ satisfying $\pi_1(\widetilde{Q}^4)=1$ and $H_*(\widetilde{Q}^4;\Z) = H_*(S^4;\Z)$; hence $Q^4$ is topologically homeomorphic to $\RP^4$ by Hambleton--Kreck--Teichner~\cite{HKT94}. Exact $256$-slice C++17 contraction directly from raw pentachoron gluings yields
+\[
+  B_{113}(Q^4) = 14 \neq 99 = B_{113}(\RP^4), \qquad
+  B_{257}(Q^4) = 182 \neq 75 = B_{257}(\RP^4).
+\]
+Furthermore, we establish an unconditional characteristic-zero lift (Theorems~\ref{thm:galois-descent} and~\ref{thm:char0-crt}): Galois descent collapses $X(\mathcal{T}) := \Dtot^{\chi} B(\mathcal{T})$ from the degree-$16$ splitting field $K$ to $\Q(\sqrt{2})$ with pure $2$-adic integrality ($Y := (\sqrt{2})^{E_{\sqrt{2}}}(X(Q^4)+2) \in \Z[\sqrt{2}]$ with $E_{\sqrt{2}} = 157$ for verified $M_W=3$ and $E_{\sqrt{2}} = 223$ analytically for $M_W=6$), and batched $6$-channel C++17 contraction across $15$ full-splitting $30$-bit Barrucand--Cohn primes at \emph{both} Galois conjugates $\pm s_{2,p}$ ($30/30$ channels, $\log_2 \prod_{j=1}^{15} p_j = 450.00\text{ bits} > 422.76\text{ bits}$) proves $X(Q^4) = -2 = -X(\RP^4)$ and hence
+\[
+  B(Q^4) \;=\; -B(\RP^4) \;=\; -\frac{2}{\Dtot} \;=\; -\frac{1}{\sqrt{2+\sqrt{2}}}
+\]
+unconditionally in characteristic zero---matching the Stolz $\Pinp$ $\eta$-invariant sign reversal $e^{2\pi i(\pm 3)\cdot 8/16} = -1$ from $[Q^4,\mathfrak{p}_\pm] = [\RP^4,\mathfrak{p}_\pm] + 8 \in \Omega_4^{\Pinp} \cong \Z/16\Z$---and proving that $Q^4$ is neither PL homeomorphic nor diffeomorphic (nor stably PL homeomorphic) to $\RP^4$. Finally, we directly contract Regina's $X_K$ and Burke's $K3_{v1}$ ($0.29\,\mathrm{s}$ at width $15$), un-split Kreck manifolds $\RP^4 \# K3$ ($60$p, $0.64\,\mathrm{s}$: $83$ vs.\ $30$ mod $113$; $86$ vs.\ $171$ mod $257$) and $\RP^4 \# 11(S^2\times S^2)$ ($198$p, $2.88\,\mathrm{s}$), and un-split $k\,\RP^4$ ($k=1\ldots 8$).
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+% ============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% ============================================================================
+
+State-sum invariants of $4$-manifolds built from braided spherical fusion categories~\cite{CKY97,Roberts95,Cui19} become sensitive to exotic smooth and PL structures once fermionic time-reversal symmetry ($\Pinp$ structure) is incorporated~\cite{TKBB23}. Using the bosonic-shadow state sum $B_p(M)$ of the super-modular category $\Cat = \SU(2)_6^{\mathrm{even}} \simeq \SO(3)_3$ evaluated over $\F_{113}$ (and checking the $K3$ summand over $\F_{257}$), H\"ohn~\cite{Hohn26} distinguished Kreck's reducible exotic non-orientable pair $M_0 = \RP^4 \# 11(S^2\times S^2)$ and $M_1 = \RP^4 \# \overline{K3}$~\cite{Kreck84} by contracting the base triangulations of $\RP^4$ (branchable $4$-pentachoron $X_R$), $S^2\times S^2$ ($6$-pentachoron $X_H$), and Regina's non-branchable $K3$ ($54$-pentachoron $X_K$) and proving a connected-sum product formula over $\F_{113}$. In a companion paper~\cite{Helminen26a}, we certified the underlying $\F_{113}$ algebraic kernel $(F, R^\pm, U_T, 15j)$ in standalone zero-axiom Lean~4.36.0 (all $224$ $F$-orthogonality, $448$ Hexagon, and $2{,}688$ Pentagon equations) and verified local $4\mathrm{D}$ Pachner moves, while explicitly stopping short of exotic-pair contractions.
+
+Both Tata--Kobayashi--Bulmash--Barkeshli~\cite[\S VIII.C]{TKBB23} and H\"ohn~\cite[\S 1.2, \S 11]{Hohn26} highlighted a natural next milestone: evaluating a local $4\mathrm{D}$ state sum directly on an \emph{irreducible} exotic $4$-manifold pair---specifically a Cappell--Shaneson fake $\RP^4$~\cite{CS76,AkbulutKirby79,Gompf91,Stolz88}---where connected-sum factorization cannot apply. (Throughout, a closed $4$-manifold $Q^4$ with $\pi_1(Q^4) \cong \Z/2$, $H_2(Q^4;\Z/2) \cong \Z/2$, and $\langle w_1(Q^4)^4, [Q^4]_2 \rangle = 1$ is \emph{irreducible up to homotopy-sphere summands}: in any connected-sum decomposition $Q^4 = X \# Y$, van Kampen's theorem gives $\Z/2 \cong \pi_1(X) * \pi_1(Y)$, forcing one factor, say $Y$, to be simply connected and hence orientable; since $X$ carries $\langle w_1(X)^4, [X]_2 \rangle = 1$, $w_1(X)^2 \neq 0$ in $H^2(X;\Z/2)$, so Poincar\'e duality gives $\dim_{\F_2} H_2(X;\Z/2) \ge 1$ and $H_2(Q^4;\Z/2) \cong H_2(X;\Z/2) \oplus H_2(Y;\Z/2)$ forces $H_2(Y;\Z/2) = 0$; because $\pi_1(Y)=1$ makes $H_1(Y;\Z)=H_3(Y;\Z)=0$ and $H_2(Y;\Z)$ torsion-free, $H_*(Y;\Z)=H_*(S^4;\Z)$, so $Y$ is a homotopy $4$-sphere.) Furthermore, H\"ohn's non-branchable vertex-reordering law~\cite[\S 7]{Hohn26} was formulated only in the oriented ($w_1=0$) setting (whereas $X_R$ is branchable), and Kreck's manifolds $M_0$ and $M_1$ were evaluated via factored connected sums rather than as single closed tensor networks.
+
+Here we extend the non-branchable state-sum law to arbitrary non-orientable triangulations with a complete finite-verified proof of invariance (Theorem~\ref{thm:nonori}), construct and independently certify a $22$-pentachoron exotic $\RP^4$ triangulation $Q^4$, and directly contract $Q^4$ as well as un-split Kreck and connected-sum ladder triangulations $k\,\RP^4$ at both $p=113$ and $p=257$.
+
+\begin{theorem}[Direct Modular State-Sum Separation of an Irreducible Fake $\RP^4$]\label{thm:main}
+Let $B_p$ denote the $\F_p$ specialization of the $\SU(2)_6^{\mathrm{even}}$ bosonic-shadow $4$-manifold state sum at $p \in \{113, 257\}$. The explicit $22$-pentachoron closed generalized triangulation $Q^4$ with $f$-vector $(1,11,44,55,22)$ listed in Appendix~\ref{app:q4} satisfies:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Self-contained topological identification as a fake $\RP^4$ candidate)} Directly from Appendix~\ref{app:q4}, $Q^4$ is a provably non-branchable closed non-orientable PL $4$-manifold (all $11$ edge links are explicitly certified $2$-spheres and its unique $110$-tetrahedron $3\mathrm{D}$ vertex link simplifies via proven $3\mathrm{D}$ PL moves to a $1$-tetrahedron $3$-sphere verified to have $\pi_1=1$, hence its Kirby--Siebenmann obstruction vanishes: $\mathrm{ks}(Q^4)=0$) with $H_*(Q^4;\Z) = (\Z,\Z/2,0,\Z/2,0)$, $\pi_1(Q^4) \cong \Z/2$, Alexander--Whitney cup product $\langle w_1(Q^4)^4, [Q^4]_2 \rangle = 1 \pmod 2$ (hence $w_2(Q^4) = 0$), and $44$-pentachoron orientable universal double cover $\widetilde{Q}^4$ satisfying $\pi_1(\widetilde{Q}^4) = 1$, $H_*(\widetilde{Q}^4;\Z) = H_*(S^4;\Z)$, all $22$ edge links $S^2$, and both vertex links PL $S^3$. By Freedman's topological $4$-dimensional Poincar\'e theorem and Hambleton--Kreck--Teichner~\cite[Theorem~3]{HKT94} (with $\mathrm{ks}(Q^4) = 0$ ruling out the non-smoothable starred manifold $*\RP^4$), $Q^4$ is topologically homeomorphic to $\RP^4$ and irreducible up to homotopy-sphere summands.
+  \item \textup{(Direct exact state-sum separation)} Exact $256$-slice contraction directly from the raw $22$-pentachoron gluing table yields
+  \[
+    B_{113}(Q^4) = 14 \neq 99 = B_{113}(\RP^4), \qquad
+    B_{257}(Q^4) = 182 \neq 75 = B_{257}(\RP^4),
+  \]
+  reproducing the exact sign reversal $14 \equiv -99 \pmod{113}$ and $182 \equiv -75 \pmod{257}$ consistent with the $+8$ shift in $\Omega_4^{\Pinp} \cong \Z/16\Z$, and invariant under randomized per-pentachoron vertex relabelings, vertex coboundaries, and reference face orderings at both primes. By Theorem~\ref{thm:nonori}, $Q^4$ is neither PL homeomorphic nor diffeomorphic to $\RP^4$.
+  \item \textup{(Stable non-homeomorphism)} By H\"ohn's connected-sum multiplicativity theorem over $\F_{113}$~\cite[Proposition~8.2]{Hohn26}, for every $k \ge 0$ we have $B_{113}(Q^4 \# k(S^2\times S^2)) = 2^k \cdot 14 \neq 2^k \cdot 99 = B_{113}(\RP^4 \# k(S^2\times S^2))$ in $\F_{113}$ (since $2 \in \F_{113}^\times$). Hence $Q^4 \# k(S^2\times S^2)$ and $\RP^4 \# k(S^2\times S^2)$ are neither PL homeomorphic nor diffeomorphic for any $k \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Direct Un-Split Contractions and Connected-Sum Ladder]\label{thm:unsplit}
+Without using any connected-sum factorization formula, direct contraction of single closed triangulations by our unbranched state-sum engine (without constructing any branching; $X_K$, $K3_{v1}$, and $M_1$ are provably non-branchable by exact backtracking, whereas $M_0$ and $k\,\RP^4$ admit branchings) at both $p = 113$ and $p = 257$ yields:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Both $54$-pentachoron $K3$ triangulations---Regina's $X_K$ (width $18$) and Burke's $K3_{v1}$~\cite{Burke24} (width $15$, $0.29\,\mathrm{s}$)---give $B_{113}(K3) = 99 \equiv -2^{11}$ and $B_{257}(K3) = 8 \equiv -2^{11}$.
+  \item Un-split Kreck manifolds $M_1 = \RP^4 \# K3$ ($60$ pentachora, width $16$, $0.64\,\mathrm{s}$) and $M_0 = \RP^4 \# 11(S^2\times S^2)$ ($198$ pentachora, width $16$, $2.88\,\mathrm{s}$) give
+  \[
+    (B_{113}(M_0), B_{113}(M_1)) = (30, 83), \qquad
+    (B_{257}(M_0), B_{257}(M_1)) = (171, 86).
+  \]
+  \item All eight un-split connected sums $k\,\RP^4$ ($k=1\ldots 8$, up to $110$ pentachora, constant width $16$) satisfy $B_p(k\,\RP^4) = (2/\Dtot)^k \pmod p$ for both $p = 113$ and $p = 257$ (matching the empirical connected-sum multiplicativity of $B_{257}$ as well).
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Exact Non-Orientable, Non-Branchable State-Sum Law and Proof of Invariance}\label{sec:law}
+% ============================================================================
+
+Let $\Cat = \SU(2)_6^{\mathrm{even}}$ have simple objects $\{0,1,2,3\}$ (integer spins $j \in \{0,1,2,3\}$, i.e.\ doubled spins $2j \in \{0,2,4,6\}$, at level $6$), quantum dimensions $d_0 = d_3 = 1$, $d_1 = d_2 = 1 + \sqrt{2} = u^2$ with
+\[
+  u = \sqrt{1+\sqrt{2}}, \qquad \Dtot = 2\sqrt{2+\sqrt{2}} = \sqrt{8+4\sqrt{2}},
+\]
+transparent fermion $3$ with fermion parity / Kramers signs $e_a = (-1)^{\delta_{a,3}}$ (so $e_3 = -1$), tensor-unit-preserving time-reversal involution $T = (1\;2)$ (fixing $0,3$ and swapping $1 \leftrightarrow 2$), and auxiliary signs $\eta = (1,-1,-1,1)$ (so $\eta(b) = (-1)^{b+T(b)}$, with $\eta(0)=\eta(3)=+1$ and $\eta(1)=\eta(2)=-1$). Over any prime $p \equiv 1 \pmod{16}$ with $\left(\frac{1+\sqrt{2}}{p}\right)=+1$ (the Barrucand--Cohn splitting criterion $p = x^2 + 32y^2$~\cite{Helminen26a}), the ring homomorphism $\OO_K[\frac{1}{N}] \to \F_p$ ($K = \Q(\zeta_{16},\sqrt{1+\sqrt{2}})$) maps all $224$ $F$-symbols, all $R^\pm$-symbols, all $U_T$-signs, and $\Dtot$ into $\F_p$ (Table~\ref{tab:primes}). To eliminate all floating-point arithmetic, all $224$ admissible $F$-symbols are symbolically certified in $\Z[\frac{1}{4}, u]$ (coefficients in $[-8,8]$, verified identically by \texttt{SymPy} exact radical simplification) and loaded directly as an exact integer table in our C++17 engine.
+
+\begin{table}[t]
+\centering
+\caption{Exact Barrucand--Cohn splitting parameters of $\SU(2)_6^{\mathrm{even}}$ over $\F_{113}$ and $\F_{257}$.}
+\label{tab:primes}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Prime $p = x^2+32y^2$ & $u = \sqrt{1+\sqrt{2}}$ & $i = \sqrt{-1}$ & $\sqrt{2} = u^2-1$ & $\Dtot = 2\sqrt{2+\sqrt{2}}$ & $\Dtot^2$ & $2/\Dtot$ & $-2^{11}$ \\
+\midrule
+$113 = 9^2 + 32\cdot 1^2$  & $17$ & $15$ & $62$ & $16$ & $30$  & $99$ & $99$ \\
+$257 = 15^2 + 32\cdot 1^2$ & $33$ & $16$ & $60$ & $48$ & $248$ & $75$ & $8$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Definition of the Non-Orientable, Non-Branchable State Sum}
+
+Let $\mathcal{T}$ be a closed generalized triangulation of a $4$-manifold $M$ with $N_k$ $k$-simplices ($k=0,\dots,4$), Euler characteristic $\chi(M) = \sum_{k=0}^4 (-1)^k N_k$, and no branching structure assumed.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Global flat $w_1$-cocycle.} Solve the $\GF(2)$ linear system for an edge $1$-cocycle $g \in Z^1(\mathcal{T}; \Z/2)$ and pentachoron orientation signs $\epsilon_\sigma \in \{\pm 1\}$ such that $g(ab)+g(bc)+g(ac) = 0$ on every triangle and, for every facet gluing $(\sigma, f) \xrightarrow{\pi} (\sigma', f')$ and any vertex $u \neq f$ of $\sigma$,
+  \[
+    \epsilon_\sigma \epsilon_{\sigma'} (-1)^{g_\sigma(u,4) + g_{\sigma'}(\pi(u),4)} = -\operatorname{sgn}(\pi).
+  \]
+  This system is solvable on every closed triangulation (since $g$ represents $w_1(TM)$); when $M$ is orientable one may take $g=0$ or any coboundary $g = d\phi$.
+  \item \emph{Local untwisting to vertex $4$.} Fix each pentachoron $\sigma$'s local orientation frame at its local vertex $4$. Each global triangle $t$ chooses an arbitrary reference vertex order $(w_0, w_1, w_2)$ with anchor vertex $v_t := w_2$ and global label $a_t$ in the frame of $v_t$; inside $\sigma$, its local label is $a_{\mathrm{loc}}(t) = T^{g_\sigma(v_t, 4)}(a_t)$.
+  \item \emph{Transport to global tetrahedron reference order.} Each global tetrahedron $\tau$ chooses an arbitrary reference vertex order $(u_0, u_1, u_2, u_3)$ with anchor vertex $u_3$ and global label $b_\tau$ in the frame of $u_3$. On an incident pentachoron $\sigma$ meeting $\tau$ at local facet $f$, set $s_{\mathrm{loc}} := \epsilon_\sigma (-1)^f \in \{\pm 1\}$, let $\pi \in S_4$ map the sorted local vertices of facet $f$ to $(u_0, u_1, u_2, u_3)$, and let $C_\pi(s_{\mathrm{loc}}, t_{\mathrm{loc}})_{r_{\mathrm{os}}, c}$ denote H\"ohn's $g=0$ reordering matrix~\cite[\S 7]{Hohn26} (built from $C_0, C_1, C_2$), mapping local facet channel $c$ to the reordered channel $r_{\mathrm{os}}$ in the local frame at vertex $4$ of $\sigma$.
+  \item \emph{Exact $\Pinp$ frame-flip phase and admissibility.} A coloring $(a, b) \in \{0,1,2,3\}^{N_2} \times \{0,1,2,3\}^{N_3}$ is \emph{admissible} if on every global tetrahedron $\tau$, $b_\tau$ lies in the admissible channel space $H(t_\tau)$ (i.e., $N_{t_1,t_3}^{b_\tau} = N_{t_2,t_0}^{b_\tau} = 1$, where $t_m := T^{g_\tau(v_{t_m}, u_3)}(a_{t_m})$ are the four triangle labels of $\tau$ in the frame of $u_3$, ordered opposite $u_0,u_1,u_2,u_3$); we set $\widehat{W}^{\mathrm{trans}}_\sigma(a, b) := 0$ whenever $(a,b)$ is inadmissible on any facet of $\sigma$. On admissible $(a,b)$, let $\gamma_{\sigma,\tau} := g_\sigma(u_3, 4) \in \{0,1\}$ record whether the local frame at vertex $4$ of $\sigma$ disagrees with the anchor frame at $u_3$ of $\tau$, set $s_{\mathrm{ref}}(\sigma,\tau) := s_{\mathrm{loc}}\,\operatorname{sgn}(\pi)(-1)^{\gamma_{\sigma,\tau}} \in \{\pm 1\}$ (guaranteed opposite on the two pentachora meeting $\tau$), and set $r_{\mathrm{os}} := T^{\gamma_{\sigma,\tau}}(b_\tau)$. When $\gamma_{\sigma,\tau} = 0$, the leg phase is $1$; when $\gamma_{\sigma,\tau} = 1$, we multiply the leg by
+  \begin{equation}\label{eq:psi}
+    \psi(\sigma,\tau) \;=\; \chi(\tau)\,\eta(b_\tau) \left(\prod_{m=0}^{3} e_{t_m}^{g_\tau(v_{t_m}, u_3)}\right) \alpha_0(t_\tau, b_\tau)^{+s_{\mathrm{ref}}(\sigma,\tau)},
+  \end{equation}
+  where $\chi(\tau) := \prod_{m=0}^3 \eta(t_m)^{\mathrm{flip}(\tau, t_m)}$ records the parity of each triangle's order inside $(u_0,u_1,u_2,u_3)$, and $\alpha_0(t, b) := U_T(t_2, t_0; b) / U_T(t_1, t_3; b) \in \{\pm 1, \pm i\}$ is nonzero and well-defined on $H(t)$.
+\end{enumerate}
+
+Applying these five facet transports to the local $15j$-symbol $\widehat{W}_\sigma(a_{\mathrm{loc}}, c; \epsilon_\sigma)$ defines the transformed pentachoron tensor $\widehat{W}^{\mathrm{trans}}_\sigma(a, b)$ (extended by $0$ on inadmissible colorings), and the normalized state sum over admissible colorings is (matching~\cite[Definition~7.2]{Hohn26})
+\begin{equation}\label{eq:statesum}
+  B_p(\mathcal{T}) \;=\; \Dtot^{2(N_0 - N_1) - \chi(M)} \sum_{(a, b)\,\text{admissible}} \left(\prod_{t} d_{a_t}\right) \prod_{\sigma} \widehat{W}^{\mathrm{trans}}_{\sigma}(a, b) \;\in\; \F_p.
+\end{equation}
+
+\subsection{Proof of Invariance and Agreement with the Branched State Sum}
+
+\begin{lemma}[Exhaustive Category, $S_4$ Reordering, and Mixed Frame-Flip Covariance]\label{lem:ck}
+Fix $p \in \{113, 257\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item All $224$ $F$-orthogonality, $448$ Hexagon ($R$ and $\bar{R}$), and $2{,}688$ Pentagon equations hold in $\F_p$; moreover, H\"ohn's $S_4$ reordering matrices $C_0, C_1, C_2$ satisfy all $4{,}608$ involution, commutation, braid, and transpose-orthogonality identities ($C_k(-s,t)^\top C_k(s,t)=I$) over all $256$ tuples $t$ and signs $s \in \{\pm 1\}$.
+  \item Define the monomial frame-flip map $P(s, t)\colon H(t) \to H(Tt)$ by $P(s, t)_{Tb, b} := \eta(b)\,\alpha_0(t, b)^{-s}$ (satisfying $P(-s, t)^\top P(s, t) = I_{H(t)}$). For every elementary transposition $s_k = (k, k+1)$ ($k \in \{0,1,2\}$), every $s \in \{\pm 1\}$, and every $t \in \{0,1,2,3\}^4$,
+  \[
+    P(-s, s_k t)\, C_k(s, t) \;=\; \chi_k(t)\, C_k(-s, Tt)\, P(s, t),
+    \qquad \chi_k(t) := \prod_{m \notin \{k, k+1\}} \eta(t_m),
+  \]
+  and $\alpha_0(Tt, Tb) = e_{t_0}e_{t_1}e_{t_2}e_{t_3}\,\alpha_0(t, b)$ on all admissible $(t,b)$.
+  \item Consequently, on any tetrahedron $\tau$ with flat cocycle $g_\tau$ and arbitrary triangle reference orders, changing $\tau$'s reference order $(u_0,u_1,u_2,u_3)$ by $s_k$ acts on the open $\tau$-leg of $\widehat{W}^{\mathrm{trans}}_\sigma$ by a pure $\tau$-local matrix $M_k(\tau; g_\tau, s_{\mathrm{ref}})$ strictly independent of $\gamma_{\sigma,\tau} \in \{0,1\}$:
+  \[
+    M_k(\tau; g_\tau, s_{\mathrm{ref}}) \;=\;
+    \begin{cases}
+      C_k(s_{\mathrm{ref}}, t_\tau), & k \in \{0,1\}\text{ or } g_\tau(u_2,u_3)=0,\\[3pt]
+      \chi(\tau)\,E_\tau\,C_2(-s_{\mathrm{ref}}, Tt_\tau)\,P(s_{\mathrm{ref}}, t_\tau), & k=2\text{ and } g_\tau(u_2,u_3)=1,
+    \end{cases}
+  \]
+  where $E_\tau := \prod_{m=0}^3 e_{t_m}^{g_\tau(v_{t_m}, u_3)}$. It satisfies $M_k(\tau; g_\tau, -s_{\mathrm{ref}})^\top M_k(\tau; g_\tau, s_{\mathrm{ref}}) = I$, and for every vertex $v \in \tau$ intertwines the facet-local coboundary matrix $D_v(\tau)_{T^{\delta_{u_3(\tau),v}}(b),\,b} := \Phi_v(\sigma,\tau)$ of Lemma~\ref{lem:s5cob}\textup{(ii)} via
+  \begin{equation}\label{eq:dm}
+    M_k(\tau; g'_\tau, s'_{\mathrm{ref}})\, D_v(\tau) \;=\; D_v(s_k\tau)\, M_k(\tau; g_\tau, s_{\mathrm{ref}}).
+  \end{equation}
+  Moreover, for any two distinct vertices $w_1, w_2 \in \tau$, the facet-local coboundary operators strictly commute: $D_{w_1}(\tau) D_{w_2}(\tau) = D_{w_2}(\tau) D_{w_1}(\tau)$ (with each operator updating $(g_\tau, a|_\tau, b_\tau, s_{\mathrm{ref}})$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Items~(i)--(ii) are finite identities in $\F_p$ ($p \in \{113, 257\}$) verified exhaustively in \texttt{CHECK} mode of our zero-float C++17 verifier ($224$ $F$-orthogonality, $448$ Hexagon, $2{,}688$ Pentagon, $4{,}608$ $C_k$ $S_4$ matrix checks, $1{,}344$ mixed intertwiner entries, and all admissible $\alpha_0$ $T$-reflections). For~(iii), comparing the $\gamma_{\sigma,\tau}=0$ and $\gamma_{\sigma,\tau}=1$ facet transports via~(ii): when $k \in \{0,1\}$ or $g_\tau(u_2,u_3)=0$, $\gamma_{\sigma,\tau}$ is unchanged and $L(s_k,1)L(\mathrm{id},1)^{-1} = \chi_k(t_\tau)\,P(s_{\mathrm{ref}},s_k t_\tau)^\top C_k(-s_{\mathrm{ref}},Tt_\tau)P(s_{\mathrm{ref}},t_\tau) = C_k(s_{\mathrm{ref}},t_\tau) = L(s_k,0)$; when $k=2$ and $g_\tau(u_2,u_3)=1$, $\gamma_{\sigma,\tau}$ flips while $s_{\mathrm{ref}}$ is preserved, $E_{s_2\tau} = (\prod_{m=0}^3 e_{t_m})E_\tau$ cancels the fermion product from $\alpha_0(Ts_2 t_\tau, b') = (\prod e_{t_m})\alpha_0(s_2 t_\tau, Tb')$, and~(ii) yields $L(s_2,0) = \chi(\tau)E_\tau C_2(-s_{\mathrm{ref}},Tt_\tau)P(s_{\mathrm{ref}},t_\tau) = L(s_2,1)L(\mathrm{id},1)^{-1}$. Transpose orthogonality follows from $C_k(-s,t)^\top C_k(s,t)=I$ and $P(-s,t)^\top P(s,t)=I$. Commutation $D_{w_1}(\tau)D_{w_2}(\tau) = D_{w_2}(\tau)D_{w_1}(\tau)$ holds directly from~\eqref{eq:phiv}: if $w_1,w_2 \neq u_3(\tau)$, neither flip modifies the other's exponent $g_\tau(w_i,u_3)$; if $w_2 = u_3(\tau)$, flipping $w_1$ preserves $t_m = T^{g_\tau(v_{t_m},u_3)}(a_{t_m})$, $b_\tau$, and $s_{\mathrm{ref}}$ while flipping $g_\tau(w_1,u_3)$, so both orders give the identical $\chi(\tau)\eta(b_\tau)\alpha_0(t_\tau,b_\tau)^{-s_{\mathrm{ref}}}$ and total $e_{t_m}$-exponent $g_\tau(w_1,u_3) + (g_\tau(w_1,u_3)\oplus 1) \equiv 1 \pmod 2$ on triangles anchored at $w_1$ (using $e_{T(a)}=e_a$). All three claims---$\gamma$-independence/orthogonality of $M_k$ ($528{,}768$ checks), \eqref{eq:dm} ($2{,}115{,}072$ checks), and pairwise $D_{w_1}D_{w_2}$ commutation ($1{,}057{,}536$ checks per prime)---are also exhaustively verified across all $3^4=81$ triangle-anchor configurations (reversing a triangle's orientation multiplies $\chi(\tau)$ and $\chi(s_k\tau)$ by the same $\eta(t_m)$ and preserves the total $\eta(t_m)$ exponent mod~$2$ on both sides of~\eqref{eq:dm} and $D_{w_1}D_{w_2}$).
+\end{proof}
+
+\begin{lemma}[Exhaustive All-$32$-Frame Local $S_5$ Relabeling and General Coboundary Law]\label{lem:s5cob}
+Consider a single $4$-simplex $\Delta^4$ with arbitrary fixed global reference vertex orders on its $10$ triangles (anchors $v_t$) and $5$ boundary tetrahedra (anchors $u_3(\tau)$), arbitrary initial vertex frame $\phi \in \F_2^5$ (covering all $16$ flat edge cocycles $g = d\phi$ and both base orientations $\epsilon_{\mathrm{base}} = \pm 1$), and $p \in \{113, 257\}$. Then on all $477{,}184$ admissible colorings $(a,b)$ of $\partial\Delta^4$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Local $S_5$ invariance)} For every $\pi \in S_5$ and every $\phi \in \F_2^5$, the transformed tensor $\widehat{W}^{\mathrm{trans}}_\sigma$ is pointwise identical to $\pi = \mathrm{id}$.
+  \item \textup{(General single-vertex frame coboundary law)} Let $s_{\mathrm{ref}}(\sigma,\tau)$ and $t_m := T^{g_\tau(v_{t_m}, u_3(\tau))}(a_{t_m})$ denote the pre-flip orientation sign and frame-aligned triangle labels of $\tau$. Flipping the frame at any vertex $v \in \{0,1,2,3,4\}$---sending $\phi \mapsto \phi \oplus \delta_v$, $g \mapsto g + d\delta_v$, $a_t \mapsto T^{\delta_{v_t,v}}(a_t)$, and $b_\tau \mapsto T^{\delta_{u_3(\tau),v}}(b_\tau)$---multiplies $\widehat{W}^{\mathrm{trans}}_\sigma(a,b)$ by $\prod_{\tau \subset \partial\sigma} \Phi_v(\sigma,\tau)$, where
+  \begin{equation}\label{eq:phiv}
+    \Phi_v(\sigma,\tau) \;:=\;
+    \begin{cases}
+      \displaystyle \chi(\tau)\,\eta(b_\tau)\!\left(\prod_{m:\, v_{t_m}=v\text{ or } g_\tau(v_{t_m},v)=1} e_{t_m}\right)\!\alpha_0(t_\tau, b_\tau)^{-s_{\mathrm{ref}}(\sigma,\tau)}, & u_3(\tau)=v,\\[10pt]
+      \displaystyle \prod_{m:\, v_{t_m}=v} e_{t_m}^{\,g_\tau(v,\,u_3(\tau))}, & v \in \tau,\; u_3(\tau)\neq v,\\[8pt]
+      1, & v \notin \tau.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For canonical ascending reference orders ($\chi(\tau)\equiv 1$), our multi-threaded zero-float C++17 verifier exhaustively checks all $32$ frames $\phi \in \F_2^5$ across all $477{,}184$ admissible colorings at both $p=113$ and $p=257$ for all four generating transpositions of $S_5$ ($61{,}079{,}552/61{,}079{,}552$ checks per prime) and all five single-vertex flips $v \in \{0,1,2,3,4\}$ ($76{,}349{,}440/76{,}349{,}440$ checks per prime). Extending from canonical orders to arbitrary triangle reference orders preserves both~(i) and~(ii): for any triangle $t$ shared by facets $\tau_1,\tau_2$ with anchors $u_1,u_2$, reversing $(w_0,w_1)$ multiplies $\widehat{W}^{\mathrm{trans}}_\sigma$ by $\eta(a_t)^{\gamma_{\sigma,\tau_1}\oplus\gamma_{\sigma,\tau_2}} = \eta(a_t)^{\phi_{u_1}\oplus\phi_{u_2}}$ (independent of the local relabeling $\pi \in S_5$, since $\phi_{\pi(4)}$ cancels in $\gamma_{\sigma,\tau_1}\oplus\gamma_{\sigma,\tau_2}$), whose shift under $\phi \mapsto \phi\oplus\delta_v$ equals $\eta(a_t)^{\delta_{u_1,v}\oplus\delta_{u_2,v}}$ and matches $\chi(\tau_1)^{\delta_{u_1,v}}\chi(\tau_2)^{\delta_{u_2,v}}$ in~\eqref{eq:phiv}; cyclically shifting anchor $v_t \mapsto v'_t$ relabels $a_t \mapsto T^{\phi_{v_t}\oplus\phi_{v'_t}}(a_t)$ and multiplies $\widehat{W}^{\mathrm{trans}}_\sigma$ by $e_{a_t}^{(\phi_{v_t}\oplus\phi_{v'_t})(\phi_{u_1}\oplus\phi_{u_2})}$ (likewise independent of $\pi \in S_5$), whose flip shift $\Delta_v$ equals the corresponding difference in the $e_{t_m}$-exponents $\delta_u(\phi_{v_t}\oplus\phi_u)+\delta_{v_t}(\phi_{v_t}\oplus\phi_u)+\delta_u\delta_{v_t} \pmod 2$ of~\eqref{eq:phiv} summed over $\tau_1,\tau_2$. Finally, extending to arbitrary tetrahedron reference orders one transposition $s_k$ at a time on each facet $\tau$ preserves~(i) by the $\pi$- and $\gamma$-independence of $M_k(\tau; g_\tau, s_{\mathrm{ref}})$ and preserves~(ii) by the intertwiner~\eqref{eq:dm} of Lemma~\ref{lem:ck}(iii).
+\end{proof}
+
+\begin{theorem}[Non-Orientable, Non-Branchable Invariance and Equivalence]\label{thm:nonori}
+For $p \in \{113, 257\}$, the state sum $B_p(\mathcal{T})$ in~\eqref{eq:statesum} is:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item strictly invariant under local pentachoron vertex relabelings ($S_5$), choices of global triangle ($S_3$) and tetrahedron ($S_4$) reference orders, and vertex-frame coboundaries $g \mapsto g + d\phi$;
+  \item identically equal to H\"ohn's corrected branched state sum~\cite[\S 3, Remark~3.1]{Hohn26} (which corrects the typographical argument mismatch in~\cite[Eq.~(96)]{TKBB23}) on every branchable triangulation; and
+  \item invariant under all $4\mathrm{D}$ bistellar Pachner moves ($1\leftrightarrow 5$, $2\leftrightarrow 4$, $3\leftrightarrow 3$) on arbitrary closed generalized triangulations (orientable or non-orientable, branchable or non-branchable), and hence depends only on the closed PL $4$-manifold homeomorphism type of $|\mathcal{T}|$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Local $S_5$ invariance follows pointwise from Lemma~\ref{lem:s5cob}(i). Under a global vertex-frame flip $g \mapsto g + d\delta_v$ at a global vertex $v$ of a generalized triangulation $\mathcal{T}$, $v$ may appear as multiple local vertices $S_\sigma(v) \subseteq \{0,1,2,3,4\}$ of the same pentachoron $\sigma$ (for instance, all five local vertices on a $1$-vertex triangulation such as $Q^4$). Because face stabilizers are trivial, each global triangle $t$ (resp.\ global tetrahedron $\tau$) has a unique global anchor vertex $v_t$ (resp.\ $u_3(\tau)$), so composing Lemma~\ref{lem:s5cob}(ii) sequentially over $w \in S_\sigma(v)$ applies the exact global relabelings $a_t \mapsto T^{\delta_{\mathrm{glob}(v_t),v}}(a_t)$ and $b_\tau \mapsto T^{\delta_{\mathrm{glob}(u_3(\tau)),v}}(b_\tau)$ (a bijection on the summation domain preserving $d_{T(a)}=d_a$). On any facet $\tau \subset \partial\sigma$, flipping a vertex $w \notin V(\tau)$ contributes $\Phi_w(\sigma,\tau) = 1$ and leaves $(g_\tau, a|_\tau, b_\tau, s_{\mathrm{ref}}(\sigma,\tau))$ unchanged; by pairwise commutation $D_{w_1}(\tau)D_{w_2}(\tau) = D_{w_2}(\tau)D_{w_1}(\tau)$ (Lemma~\ref{lem:ck}(iii)), the composed facet factor $\Phi_{S_\sigma(v)\cap V(\tau)}(\sigma,\tau)$ is independent of the ordering of $S_\sigma(v)$ and depends only on the subset $S_\sigma(v) \cap V(\tau)$ and the initial data on $\tau$. Across any shared tetrahedron $\tau$ between $\sigma_+$ and $\sigma_-$, the vertex subsets $S_{\sigma_+}(v)\cap V(\tau)$ and $S_{\sigma_-}(v)\cap V(\tau)$ coincide under the facet gluing bijection; evaluating both in the canonical order of $\tau$'s reference vertices $(u_0,u_1,u_2,u_3)$, each single-vertex step $w_j$ yields $\Phi_{w_j}^{(j)}(\sigma_+,\tau)\Phi_{w_j}^{(j)}(\sigma_-,\tau) = 1$ (since $e_{t_m}^2 = \chi(\tau)^2 = \eta(b_\tau)^2 = 1$ and $s_{\mathrm{ref}}^{(j)}(\sigma_+,\tau) = -s_{\mathrm{ref}}^{(j)}(\sigma_-,\tau)$ cancels $\alpha_0^{-s_+}\alpha_0^{-s_-}=1$), so the composed facet factors cancel identically on every tetrahedron of $\mathcal{T}$. Tetrahedron reference-order invariance follows from Lemma~\ref{lem:ck}(iii): swapping $\tau$'s order by $s_k$ acts on the two incident pentachora by $M_k(\tau; g_\tau, \pm s_{\mathrm{ref}})$ (independently of $\gamma_{\sigma_\pm,\tau}$), whose pairing cancels via $M_k(-s_{\mathrm{ref}})^\top M_k(s_{\mathrm{ref}}) = I$. For triangle reference-order invariance, reversing $(w_0,w_1)$ (resp.\ cyclically shifting anchor $v_t \mapsto v'_t$ with $\delta = g_t(v_t,v'_t)$) multiplies each pentachoron occurrence $\sigma \supset t$ (with incident facet occurrences $\tau_1,\tau_2 \supset t$) by $\eta(a_t)^{\gamma_{\sigma,\tau_1}\oplus\gamma_{\sigma,\tau_2}}$ (resp.\ $e_{a_t}^{\delta(\gamma_{\sigma,\tau_1}\oplus\gamma_{\sigma,\tau_2})}$ after the bijective relabeling $a_t \mapsto T^\delta(a_t)$). By flatness of $g$ on $\sigma$, $\gamma_{\sigma,\tau_1}\oplus\gamma_{\sigma,\tau_2} = g_{\tau_1}(v_t, u_3(\tau_1)) \oplus g_{\tau_2}(v_t, u_3(\tau_2))$; summing over all pentachoron occurrences containing $t$, every tetrahedron occurrence $\tau \supset t$ appears twice and cancels mod~$2$.
+
+(b) On any branchable triangulation, choosing every reference order to equal the branching order and ordering each pentachoron's local vertices by the branching gives $\pi = \mathrm{id}$, $C_{\mathrm{id}} = I$, $\chi(\tau) = 1$, and $\gamma_{\sigma,\tau} = g_\sigma(u_3, 4)$ nonzero only on facet $f = 4$ (where $u_3 = 3$, $\gamma_{\sigma,4} = g_{34}$, $s_{\mathrm{ref}}(\sigma,4) = \epsilon_\sigma(-1)^{g_{34}}$, and $g_\tau(v_{t_m}, 3)$ is nonzero only on triangle $(0,1,2)$). Equation~\eqref{eq:psi} therefore contributes the facet-$4$ factor
+\[
+  \bigl(\eta(b_{0123})\,\alpha_0(t_{0123}, b_{0123})^{-\epsilon_\sigma}\bigr)^{g_{34}}\, e_{a_{012}}^{g_{23}g_{34}}.
+\]
+Across any shared tetrahedron $\tau$, the signs $(-1)^{r_{\mathrm{os}}}$ absorbed into $\widehat{W}_\sigma$ in~\eqref{eq:statesum} multiply to $(-1)^{b_\tau + T^{\gamma_+\oplus\gamma_-}(b_\tau)} = \eta(b_\tau)^{\gamma_+\oplus\gamma_-}$, canceling the $\eta(b_\tau)$ factors in $\psi$ and restoring the exact $1/d_{b_\tau}$ weights and corrected branched tensor~\cite[(3.2) and Remark~3.1]{Hohn26} (with phase $e_{a_{012}}^{g_{23}g_{34}}\,\alpha_0(t_{0123}, b_{0123})^{-\epsilon_\sigma g_{34}}$ and $T^{g_{24}}$-twisted $a_{012}$ in the second $F$-symbol, rather than the literal typographical convention of~\cite[Eq.~(96)]{TKBB23}).
+
+(c) Consider any partition $L \cup R = \partial\Delta^5$ ($1 \le |L| \le 5$) of an abstract $5$-simplex $\Delta^5$, equipped with an arbitrary flat $1$-cocycle $g^*$ on $\Delta^5$, compatible pentachoron signs inducing identical outward signs $s_{\mathrm{ref}}(\sigma_L(\tau),\tau) = s_{\mathrm{ref}}(\sigma_R(\tau),\tau)$ on every boundary tetrahedron $\tau \subset \partial L = \partial R$, and arbitrary reference orders on all triangles and tetrahedra. Let $T_L(g^*; a_\partial, b_\partial)$ and $T_R(g^*; a_\partial, b_\partial)$ denote the abstract boundary tensors obtained by contracting strictly interior triangles (weighted by $d_{a_t}$) and strictly interior tetrahedra. Because $H^1(\Delta^5;\Z/2) = 0$ on the \emph{abstract} $5$-simplex (independently of any boundary identifications in an ambient manifold), there exists $\phi \in \F_2^6$ with $g^* = d\phi$. Applying Lemma~\ref{lem:s5cob}(ii) sequentially to each abstract vertex $v \in \{0,\dots,5\}$ with $\phi_v = 1$ cancels all $\Phi_v$ factors on strictly interior tetrahedra of $L$ (resp.\ $R$), bijects interior labels preserving $d_{a_t}$, and multiplies both $T_L$ and $T_R$ by the identical nonzero boundary phase $\Psi_\phi(\partial; a_\partial, b_\partial) \in \{\pm 1, \pm i\}$ (since every boundary tetrahedron $\tau \subset \partial L = \partial R$ has identical vertices, reference order, $g^*|_\tau$, and outward sign $s_{\mathrm{ref}}$ in $L$ and $R$). At $g^* \equiv 0$, changing all interior and pentachoron orders to ascending (by Lemma~\ref{lem:ck}(iii), Lemma~\ref{lem:s5cob}(i), and interior link cancellation) and applying identical boundary-leg transports $M_{\pi_\tau}$ (and identical boundary-triangle phases on $\partial L = \partial R$, where each boundary triangle lies in two boundary tetrahedra) reduces to H\"ohn's oriented boundary-vector theorem~\cite[Theorem~4.5]{Hohn26}, giving $T_L(0; A_\partial, B_\partial) = \Dtot^{\Delta E}\, T_R(0; A_\partial, B_\partial)$ pointwise over both $\F_{113}$ and $\F_{257}$ (with $\Delta E = \Delta(2(N_0-N_1)-\chi) \in \{-8,-2,0\}$ for $1\to 5, 2\to 4, 3\to 3$). Dividing by $\Psi_\phi(\partial)$ proves pointwise equality
+\[
+  T_L(g^*; a_\partial, b_\partial) \;=\; \Dtot^{\Delta E}\, T_R(g^*; a_\partial, b_\partial)
+\]
+for every abstract boundary coloring $(a_\partial, b_\partial)$. Now, for any valid bistellar Pachner move $L \leftrightarrow R$ inside a closed generalized triangulation $\mathcal{T}$ (where strictly interior cells of $L$ and $R$ are distinct and have no exterior incidences, while $\partial L = \partial R$ may carry arbitrary self-identifications), pulling $g$ back to $L$ extends by flatness to $\Delta^5$ (with an arbitrary frame choice on the new interior vertex of $1\to 5$); contracting the pointwise-identical abstract boundary tensors $T_L(g^*)$ and $\Dtot^{\Delta E} T_R(g^*)$ against the unchanged exterior tensor (never modifying $g$ on exterior edges) yields $B_p(\mathcal{T}_L) = B_p(\mathcal{T}_R)$. (As an explicit direct test with heavily self-identified boundary vertices, applying generalized $2\to 4$ and $3\to 3$ moves to the $3$-vertex triangulation $X_R$ of $\RP^4$ preserves $B_{113}=99$ and $B_{257}=75$.) Finally, H\"ohn's two-round descending stellar subdivision~\cite[Lemma~6.1]{Hohn26} realizes a finite sequence of abstract Pachner replacements (with distinct interior cells and boundary identifications imposed afterwards) refining any closed generalized triangulation $\mathcal{T}$ to a genuine simplicial complex $\mathcal{T}''$, whence $B_p(\mathcal{T}) = B_p(\mathcal{T}'') = B_p^{\mathrm{br}}(\mathcal{T}'')$ by part~(b), which is a PL homeomorphism invariant of $|\mathcal{T}|$ by~\cite[Theorem~3.2]{Hohn26}.
+\end{proof}
+
+% ============================================================================
+\section{Heuristic Discovery of the \texorpdfstring{$22$-Pentachoron Fake $\RP^4$}{22-Pentachoron Fake RP4} Triangulation}\label{sec:q4build}
+% ============================================================================
+
+This section summarizes the offline heuristic construction that produced the $22$-pentachoron gluing table of Appendix~\ref{app:q4}. \emph{None of the proofs of Theorems~\ref{thm:main} or~\ref{thm:unsplit} relies on replaying this derivation:} every topological, PL, and algebraic-topological property of $Q^4$ is certified independently in Section~\ref{sec:cert} directly from Appendix~\ref{app:q4} alone.
+
+Cappell and Shaneson~\cite{CS76} constructed fake $\RP^4$'s by capping the mapping torus $M_B^\circ = (T^3 \setminus D^3) \rtimes_B S^1$ ($\det B = -1$, $\det(I - B^2) = \pm 1$) along its $S^1\tilde{\times} S^2$ boundary with the twisted $D^2$-bundle $N(\RP^2)$. For the canonical $m=0$ family ($\mathrm{charpoly}(B) = t^3 - t + 1$), Stolz~\cite{Stolz88} and Kirby--Taylor~\cite{KirbyTaylor90} proved that the two $\Pinp$ structures represent $\pm 9 \in \Omega_4^{\Pinp} \cong \Z/16\Z$, shifted by $+8$ from $[\RP^4, \pm \mathfrak{p}] = \pm 1$.
+
+\subsection{A \texorpdfstring{$2$-Pentachoron Ideal Candidate for $M_B^\circ$}{2-Pentachoron Ideal Candidate for MBo}}
+
+In our offline search starting from $1$-vertex triangulations of $T^3$ and tracking $\Z^3$ homology across $3\mathrm{D}$ Pachner moves toward monodromy
+\[
+  B = \begin{pmatrix} -1 & 1 & -1 \\ -1 & 1 & 0 \\ -1 & 0 & 0 \end{pmatrix}, \qquad
+  \det B = -1, \qquad
+  \mathrm{charpoly}(B) = t^3 - t + 1, \qquad
+  \mathrm{charpoly}(B^2) = t^3 - 2t^2 + t - 1,
+\]
+we obtained the following $2$-pentachoron ideal gluing table with $f$-vector $(1, 1, 4, 5, 2)$:
+\begin{align*}
+  \sigma_0 &: (1,[21304]),\;(1,[03124]),\;(1,[01432]),\;(1,[34102]),\;(1,[30421]),\\
+  \sigma_1 &: (0,[32401]),\;(0,[14302]),\;(0,[31024]),\;(0,[02314]),\;(0,[01432]).
+\end{align*}
+Directly from this $2$-pentachoron table, our verifier confirms a single non-orientable $10$-tetrahedron cusp link ($f_{3\mathrm{D}} = (2,12,20,10)$, $\chi = 0$), $H_1 \cong \Z$, exact Fox-calculus Alexander polynomial $\Delta(t) = t^3 - t^2 + 1 = +t^3\,\mathrm{charpoly}(B)(t^{-1})$, and exact algebraic group isomorphism of its dual fundamental group $\pi_1 \cong \Z^3 \rtimes_{B_*} \Z$: Tietze elimination reduces the four dual relations to two words in $x_k := t^k x t^{-k}$, namely $x_1 x_2^{-1} x_{-1}^{-1} = 1$ (so $x_3 = x_0^{-1} x_2$) and $x_1 x_2 x_3^{-1} x_1^{-1} x_0^{-1} = 1$, which simplify immediately to $[x_0, x_1] = 1$ and hence $[x_i, x_j] = 1$ with companion action $B_* = \bigl(\begin{smallmatrix}0&0&-1\\1&0&0\\0&1&1\end{smallmatrix}\bigr) = P^{-1} B^{-1} P$ for $P \in \mathrm{SL}_3(\Z)$. (These algebraic invariants match $M_B^\circ$ without being used to claim a standalone homeomorphism proof of the $2$-pentachoron ideal piece.)
+
+\subsection{Cross-Polytope \texorpdfstring{$N(\RP^2)$}{N(RP2)} Cap and Width-Guided \texorpdfstring{$4\mathrm{D}$}{4D} PL Simplification}
+
+To generate a low-width closed candidate for $Q^4$ offline (not replayed by the standalone verifier, which certifies the resulting $22$-pentachoron table directly in Section~\ref{sec:cert}), we performed three steps:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Truncating and layering the ideal exterior.} Truncating the $2$ pentachora ($290$p) and layering $58$ pentachora via $3\mathrm{D}$ Pachner moves produced a $348$-pentachoron compact piece with a $2$-tetrahedron $S^1\tilde{\times} S^2$ boundary ($f_{3\mathrm{D}} = (1,3,4,2)$).
+  \item \emph{Cross-polytope $N(\RP^2)$ and negative control.} Splitting the antipodal $5\mathrm{D}$ cross-polytope $\partial\diamond^5/\{\pm 1\} \cong \RP^4$ along $\{\sum_{j=0}^1 |y_j| = \frac{1}{2}\}$ via canonical pulling triangulation gave $N(\RP^2)$ ($96$p) and its complement $S^1\tilde{\times} D^3$ ($64$p) with matching $48$-tetrahedron boundaries. Layering $276$ pentachora brought $N(\RP^2)$ to an isomorphic $2$-tetrahedron boundary ($372$p); boundary-locked simplification reduced it to $4$ pentachora ($f=(2,5,11,11,4)$, whose doubled closed manifold is verified in code to give $B_{113}=B_{257}=2$), while gluing the $96$p and $64$p halves simplified to a $4$-pentachoron negative-control $\RP^4$ ($f=(2,5,10,10,4)$, width $11$, verified in code to give $B_{113}=99$ and $B_{257}=75$).
+  \item \emph{Gluing and width-guided simplification.} Gluing the $348$p and $372$p pieces along their $2$-tetrahedron boundaries yielded a $720$-pentachoron closed triangulation, which multi-threaded C++17 PL simplification implementing Regina's moves~\cite{Regina} with Burke's USDS schedule~\cite{Burke24} reduced to $22$ pentachora ($f=(1,11,44,55,22)$, initial greedy width $28$). A $0.30\,\mathrm{s}$ $10$-thread simulated-annealing pass over $3\to 3$ and $4\to 4$ moves scored by a $256$-bit bitset contraction-width estimator then lowered its contraction width to $21$ (Appendix~\ref{app:q4}).
+\end{enumerate}
+
+% ============================================================================
+\section{Self-Contained PL and Topological Certification of \texorpdfstring{$Q^4$}{Q4}}\label{sec:cert}
+% ============================================================================
+
+Crucially, Theorem~\ref{thm:main} does \emph{not} rely on replaying Section~\ref{sec:q4build}: every topological and PL hypothesis is certified directly from the raw $22$-row gluing table in Appendix~\ref{app:q4} by our self-contained verifier script.
+\begin{itemize}
+  \item \emph{Closed PL $4$-manifold certificate and $\mathrm{ks}(Q^4)=0$.} All $55$ tetrahedra have degree $2$, all edge, triangle, and tetrahedron stabilizers are trivial, and our verifier explicitly constructs the $2\mathrm{D}$ triangulated link of every one of the $11$ edges and certifies each to be a connected closed $2$-manifold (single-cycle vertex links, degree-$2$ non-folded edges) with $\chi = 2$ (uniquely $S^2$). The unique $3\mathrm{D}$ vertex link ($110$ tetrahedra, $f_{3\mathrm{D}}=(22,132,220,110)$) simplifies via proven $3\mathrm{D}$ PL moves to the $1$-tetrahedron closed $3$-manifold $f_{3\mathrm{D}}=(1,2,2,1)$ with explicit gluings $(0,[1023])$, $(0,[1023])$, $(0,[2031])$, $(0,[1302])$, whose fundamental group is explicitly verified to be $\pi_1 = 1$ (ruling out the other closed orientable $1$-tetrahedron $3$-manifolds $L(4,1)$ and $L(5,2)$~\cite[Figure~2]{JR03} and uniquely identifying $S^3$). Exact backtracking also certifies that $Q^4$ admits no branching. Thus $Q^4$ is a closed PL $4$-manifold (admitting a unique smooth structure in dimension $4$), so its Kirby--Siebenmann obstruction vanishes: $\mathrm{ks}(Q^4) = 0$.
+  \item \emph{Exact homology, $\pi_1$, and Stiefel--Whitney $w_2(Q^4) = 0$.} Smith Normal Form gives $H_*(Q^4;\Z) = (\Z,\allowbreak\Z/2,\allowbreak 0,\allowbreak\Z/2,\allowbreak 0)$ and $H_*(Q^4;\Z/2) = (\Z/2)^5$. Tietze simplification of the $2$-skeleton presentation gives $\pi_1(Q^4) = \langle x \mid x^2 = 1 \rangle \cong \Z/2$. Lifting the flat edge $w_1$-cocycle $g$ to the $2{,}640$-simplex first barycentric subdivision $\Sd(Q^4)$ (ordered by face dimension $0<1<2<3<4$) and evaluating the exact Alexander--Whitney cup product yields $\langle w_1(Q^4)^4, [Q^4]_2 \rangle = 1 \pmod 2$. Hence $H^*(Q^4;\Z/2) \cong \Z/2[x]/(x^5)$ with $x = w_1(Q^4)$; for the generator $x^2 \in H^2(Q^4;\Z/2)$ we have $\langle \mathrm{Sq}^2(x^2), [Q^4]_2 \rangle = \langle x^4, [Q^4]_2 \rangle = 1$, forcing the second Wu class to be $v_2(Q^4) = x^2$, and by Wu's formula $w_2(Q^4) = v_2(Q^4) + w_1(Q^4)^2 = x^2 + x^2 = 0$.
+  \item \emph{Direct $44$-pentachoron universal double cover and topological homeomorphism to $\RP^4$.} Constructing the $44$-pentachoron orientable double cover $\widetilde{Q}^4$ directly from Appendix~\ref{app:q4} via the orientation transition cocycle yields $f = (2,22,88,110,44)$, $\chi = 2$, all $22$ edge links explicitly certified $S^2$, both $3\mathrm{D}$ vertex links reducing to $1$-tet $S^3$ ($\pi_1=1$), $H_*(\widetilde{Q}^4;\Z) = (\Z,0,0,0,\Z)$, and $\pi_1(\widetilde{Q}^4) = 1$. Thus $\widetilde{Q}^4$ is a homotopy $4$-sphere (topologically $S^4$ by Freedman's theorem), so $Q^4$ is homotopy-equivalent to $\RP^4$. By Hambleton--Kreck--Teichner~\cite[Theorem~3]{HKT94}, closed topological $4$-manifolds homotopy-equivalent to $\RP^4$ are classified up to homeomorphism by their Kirby--Siebenmann invariant $\mathrm{ks} \in \Z/2$ ($\RP^4$ for $\mathrm{ks}=0$ and the non-smoothable starred manifold $*\RP^4$ for $\mathrm{ks}=1$); since $Q^4$ is PL, $\mathrm{ks}(Q^4)=0$, and hence $Q^4$ is topologically homeomorphic to $\RP^4$.
+\end{itemize}
+
+% ============================================================================
+\section{Direct Exact Tensor-Network Contractions}\label{sec:results}
+% ============================================================================
+
+Our zero-float C++17 sparse tensor-network engine packs up to $31$ active $4$-state indices into $64$-bit keys (reserving \texttt{UINT64\_MAX} strictly as the empty hash-table sentinel, asserted at runtime), accumulates pairwise contractions in lock-free $64$-bit hash tables with deferred modular reduction, and supports $10$-core dynamic index slicing (\texttt{SLICE k}) via pre-bucketed pentachoron tensors.
+
+For $22$-pentachoron $Q^4$ (unsliced width $21$), slicing $k=4$ high-degree triangles ($256$ slices) lowers peak contraction width to $18$ (max union $21$, peak intermediate tensor $4.4\text{--}6.1\times 10^6$ nonzeros depending on contraction tree, $\approx 150\text{--}250\,\mathrm{MB}$ hash table per core), completing in $24\text{--}43\,\mathrm{s}$ across $10$ Apple M1 Max cores and yielding exact $B_{113}(Q^4) = 14$ and $B_{257}(Q^4) = 182$ (reproduced identically under randomized per-pentachoron vertex relabeling + \texttt{SEED 777} at both primes).
+
+To construct PL-certified un-split connected sums (Theorem~\ref{thm:unsplit}) at constant width $16$, we glue five punctured building blocks---$7$p $\RP^4 \setminus B^4$ (plus the $7$p block inside $M_1$), $16$p $\RP^4 \setminus (B^4 \sqcup B^4)$, $11$p $(S^2\times S^2) \setminus B^4$, and $18$p $(S^2\times S^2) \setminus (B^4 \sqcup B^4)$---along their $\partial\Delta^4$ boundaries. Our standalone verifier certifies all five blocks directly from their raw gluing tables: (i) every boundary hole is a strictly embedded $5$-vertex, $10$-edge, $10$-triangle $\partial\Delta^4$ (and the two holes of each twice-punctured block are strictly vertex-disjoint); and (ii) capping each hole with one abstract pentachoron $\Delta^4$ yields a closed triangulation proved PL homeomorphic to Regina's $X_R$ ($\RP^4$) or $X_H$ ($S^2\times S^2$) via an explicit replayed sequence of pure $4\mathrm{D}$ bistellar Pachner moves ($4$, $6$, $18$, $64$, and $97$ moves, ending in exact combinatorial isomorphism). By uniqueness of embedded closed PL $4$-balls in a connected PL $4$-manifold~\cite[Theorem~3.34]{RS72} (and because $\RP^4$ is non-orientable while $S^2\times S^2$ admits an orientation-reversing PL self-homeomorphism, making the connected-sum gluings orientation-independent), the resulting closed chains $M_0 = \RP^4 \# 11(S^2\times S^2)$ ($198$p) and $k\,\RP^4$ ($k=1\ldots 8$) are PL-certified. For $M_1 = \RP^4 \# K3$, our verifier confirms bit-for-bit that $M_1$ is obtained by abstractly replacing the open interior of pentachoron~$1$ of Burke's $54$p $K3_{v1}$ by the $4$-move-certified $7$-pentachoron $\RP^4 \setminus \operatorname{int}(\Delta^4)$ along the identity on its strictly embedded $\partial\Delta^4$ boundary and imposing the boundary identifications of pentachoron~$1$ in $K3_{v1}$ afterwards. Even though all five vertices of pentachoron~$1$ map to a single global vertex in $K3_{v1}$, its \emph{open} interior $\operatorname{int}(\sigma)$ is an embedded open $4$-ball in $|K3_{v1}|$; abstractly replacing $\Delta^4$ along $\partial\Delta^4$ is PL homeomorphic (rel $\partial\Delta^4$, via radial isotopy of the collar $\Delta^4 \setminus \operatorname{int}(B^4)$ for a concentric closed ball $B^4 \subset \operatorname{int}(\sigma)$) to forming the connected sum along the strictly interior sphere $\partial B^4$, so imposing the quotient identifications on $\partial\sigma$ afterwards leaves the connected-sum neck untouched and yields a closed PL $4$-manifold PL homeomorphic to $\RP^4 \# K3$ ($60$p, width $16$, contracting in $0.64\,\mathrm{s}$).
+
+Tables~\ref{tab:master} and~\ref{tab:ladder} summarize all direct contractions (reproduced end-to-end by \texttt{analysis/\allowbreak 1914\_\allowbreak f113\_\allowbreak exotic\_\allowbreak 4manifold\_\allowbreak contraction.py}). Two finite-field residues already certify $B(Q^4) \neq B(\RP^4)$ over $\C$ via the Ring Homomorphism Lemma~\cite{Helminen26a}; we now elevate this to an unconditional characteristic-zero determination of $B(Q^4)$ in $\Q(\sqrt{2+\sqrt{2}})$.
+
+% ============================================================================
+\section{Unconditional Characteristic-Zero Proof of \texorpdfstring{$B(Q^4) = -B(\RP^4) = -2/\Dtot$}{B(Q4) = -B(RP4) = -2/D} and \texorpdfstring{$\Pinp$}{Pin+} Topological Meaning}\label{sec:char0}
+% ============================================================================
+
+\subsection{Topological Meaning: Stolz's \texorpdfstring{$\Pinp$ $\eta$}{Pin+ eta}-Invariant, Not Kirby--Siebenmann}
+
+Both standard $\RP^4$ and the fake $\RP^4$ $Q^4$ are closed PL (hence smooth) $4$-manifolds, so both have vanishing Kirby--Siebenmann obstruction: $\mathrm{ks}(\RP^4) = \mathrm{ks}(Q^4) = 0$. The sign reversal $B(Q^4) = -B(\RP^4)$ therefore detects a genuinely \emph{smooth/PL} invariant rather than $\mathrm{ks}$: for $\Cat = \SU(2)_6^{\mathrm{even}}$ with time-reversal $T=(1\leftrightarrow 2)$ and transparent Kramers fermion $f=3$, the class-DIII anomaly index is $\nu = \pm 3 \pmod{16}$ in $\Omega_4^{\Pinp}(\mathrm{pt})^\vee \cong \Z/16\Z$~\cite{TKBB23}. By Stolz~\cite{Stolz88} and Kirby--Taylor~\cite{KirbyTaylor90}, $[\RP^4, \mathfrak{p}_\pm] = \pm 1 \pmod{16}$ whereas $[Q^4, \mathfrak{p}_\pm] = \pm 9 = \pm 1 + 8 \pmod{16}$, shifted by the order-$2$ Rohlin/$K3$ element $8 \in \Z/16\Z$. Since $\nu = \pm 3$ is odd, the $\Pinp$ phase shifts by $e^{2\pi i (\pm 3)\cdot 8 / 16} = -1$ on both $\Pinp$ structures, predicting the exact characteristic-zero identity $B(Q^4) = -B(\RP^4) = -2/\Dtot = -1/\sqrt{2+\sqrt{2}}$.
+
+\begin{theorem}[{Unconditional Galois Descent $[K:\Q]=16 \to [\Q(\sqrt{2}):\Q]=2$ and Pure $2$-Adic Integrality}]\label{thm:galois-descent}
+For any closed generalized triangulation $\mathcal{T}$ of a $4$-manifold $M$, define the rescaled state sum $X(\mathcal{T}) := \Dtot^{\chi(M)} B(\mathcal{T}) = (\Dtot^2)^{N_0 - N_1}\sum_{(a,b)} (\prod_t d_{a_t}) \prod_\sigma \widehat{W}^{\mathrm{trans}}_\sigma(a,b)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Galois descent to $\Q(\sqrt{2})$.)} $X(\mathcal{T}) \in \Q(\sqrt{2})$ directly from~\eqref{eq:statesum}: all $R,\theta,\omega,U_T$ lie in $K_8 := \Q(i,\sqrt{2})$, every $F$-symbol lies in $\frac{1}{4}\Z[u]$ ($u = \sqrt{1+\sqrt{2}}$), the Galois involution $\tau_u\colon u \mapsto -u$ cancels identically across every shared tetrahedron via the $T$-invariant edge cocycle $g_{\mathrm{tet}}$, and complex conjugation $i \mapsto -i$ cancels via the constant vertex-frame coboundary $\phi \equiv (1,\dots,1)$.
+  \item \textup{(Pure $2$-adic integrality.)} No odd prime divides the denominator of $X(\mathcal{T})$: $\Dtot^2 = (\sqrt{2})^5(1+\sqrt{2})$ with $1+\sqrt{2} \in \Z[\sqrt{2}]^\times$ a fundamental unit, $\sqrt{2}\,F \in \Z[u]$, $\sqrt{2}\,C_\pi \in \OO_{K_8}$, and $(\sqrt{2})^{M_W}\widehat{W}_\sigma \in \OO_{K_8}$ with $M_W = 3$ verified across all $411{,}904$ nonzero colorings (and $M_W \le 6$ analytically from six $F$-factors).
+  \item \textup{(Exact integral target on $Q^4$.)} On Appendix~\ref{app:q4}'s $22$-pentachoron triangulation $Q^4$ ($N_0=1, N_1=11, N_4=22$, with exactly $41$ non-identity $C_\pi$ facet matrices), the shifted element
+  \[
+    Y \;:=\; (\sqrt{2})^{E_{\sqrt{2}}}\,\bigl(X(Q^4) + 2\bigr) \;\in\; \Z[\sqrt{2}]
+  \]
+  is an algebraic integer in $\Z[\sqrt{2}]$ with $E_{\sqrt{2}} = 5(N_1 - N_0) + 22 M_W + 41 = 157$ (using verified $M_W = 3$) and $E_{\sqrt{2}} = 223$ unconditionally (using analytic $M_W = 6$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Archimedean Bounds and $15$-Prime Dual-Conjugate CRT Proof in Characteristic Zero]\label{thm:char0-crt}
+Let $X_+(Q^4), X_-(Q^4) \in \R$ denote the two real embeddings $\sqrt{2} \mapsto \pm\sqrt{2}$ of $X(Q^4) \in \Q(\sqrt{2})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Archimedean height bounds.)} Triangle-inequality bounds on the $22$-pentachoron state sum give $\log_2|X_+(Q^4)| \le 111.18$ and $\log_2|X_-(Q^4)| \le 310.26$, whence both rational-integer coordinates $a, b \in \Z$ of $Y = a + b\sqrt{2} \in \Z[\sqrt{2}]$ obey $\log_2(2\max(|a|,|b|)) \le 389.76$ bits (for verified $M_W = 3$) and $\le 422.76$ bits unconditionally (for analytic $M_W = 6$).
+  \item \textup{(Exact $15$-prime dual-conjugate CRT proof.)} Let $p_1,\dots,p_{15}$ be the $15$ largest $30$-bit full-splitting Barrucand--Cohn primes $p_j = x_j^2 + 32y_j^2 \equiv 1 \pmod{16}$ ($p_j \in [1{,}073{,}737{,}409,\; 1{,}073{,}740{,}609]$), whose product satisfies
+  \[
+    \log_2\!\left(\prod_{j=1}^{15} p_j\right) \;=\; 450.00\text{ bits} \;>\; 422.76\text{ bits}
+    \qquad (\text{safety margin } +27.24\text{ bits over analytic } M_W=6).
+  \]
+  Direct batched $6$-channel C++17 contraction (\texttt{verify\_char0\_crt\_q4.cpp}) evaluating \emph{both} Galois-conjugate roots $\pm s_{2,p_j}$ ($s_{2,p_j}^2 \equiv 2 \pmod{p_j}$) across all $15$ primes ($30/30$ exact modular channels) yields $X_\pm(\RP^4) \equiv +2 \pmod{p_j}$ and $X_\pm(Q^4) \equiv -2 \pmod{p_j}$ for every $j \in \{1,\dots,15\}$. Therefore $Y \equiv 0 \pmod{\mathfrak{p}_j\overline{\mathfrak{p}}_j = (p_j)}$ for all $15$ primes, forcing $p_j \mid a$ and $p_j \mid b$ for all $j$, hence $\prod_{j=1}^{15} p_j \mid a, b$, whence $a = b = 0$, $Y = 0$, and unconditionally in characteristic zero:
+  \[
+    X(Q^4) \;=\; -2 \;=\; -X(\RP^4), \qquad
+    B(Q^4) \;=\; -B(\RP^4) \;=\; -\frac{2}{\Dtot} \;=\; -\frac{1}{\sqrt{2+\sqrt{2}}}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Direct exact $\SU(2)_6^{\mathrm{even}}$ bosonic-shadow contractions from raw pentachoron gluings (zero connected-sum shortcuts) on an Apple M1 Max ($10$ cores).}
+\label{tab:master}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Manifold & $f$-vector & $\chi$ & $w_{\max}$ & Slices & $B_{113}$ & $B_{257}$ & Time \\
+\midrule
+$S^4$ ($2$p) & $(5,10,10,5,2)$ & $2$ & $0$ & $1$ & $1$ & $1$ & $0.05\,\mathrm{s}$ \\
+$\RP^4$ Regina $X_R$ ($4$p) & $(3,8,12,10,4)$ & $1$ & $16$ & $1$ & $99$ & $75$ & $0.26\,\mathrm{s}$ \\
+$\RP^4$ cross-polytope ctrl ($4$p) & $(2,5,10,10,4)$ & $1$ & $11$ & $1$ & $99$ & $75$ & $0.01\,\mathrm{s}$ \\
+$\CP^2$ ($4$p, $w_2 \neq 0$) & $(4,5,10,10,4)$ & $3$ & $5$ & $1$ & $0$ & $0$ & $<0.01\,\mathrm{s}$ \\
+$S^2\times S^2$ ($6$p) & $(5,6,14,15,6)$ & $4$ & $9$ & $1$ & $2$ & $2$ & $<0.01\,\mathrm{s}$ \\
+$S^2\tilde{\times} S^2$ ($6$p, $w_2 \neq 0$) & $(5,6,14,15,6)$ & $4$ & $5$ & $1$ & $0$ & $0$ & $<0.01\,\mathrm{s}$ \\
+$\mathrm{Double}(N(\RP^2))$ ($8$p) & $(3,7,18,20,8)$ & $2$ & $10$ & $1$ & $2$ & $2$ & $<0.01\,\mathrm{s}$ \\
+$K3$ Regina $X_K$ ($54$p) & $(24,27,108,135,54)$ & $24$ & $18$ & $1$ & $99$ & $8$ & $7.21\,\mathrm{s}$ \\
+$K3$ Burke $K3_{v1}$ ($54$p) & $(25,30,110,135,54)$ & $24$ & $15$ & $1$ & $99$ & $8$ & $0.29\,\mathrm{s}$ \\
+\midrule
+\textbf{Un-split $M_1 = \RP^4 \# K3$ ($60$p)} & $(25,36,124,150,60)$ & $23$ & $16$ & $1$ & $\mathbf{83}$ & $\mathbf{86}$ & $0.64\,\mathrm{s}$ \\
+\textbf{Un-split $M_0 = \RP^4 \# 11(S^2\times S^2)$ ($198$p)} & $(78,264,506,495,198)$ & $23$ & $16$ & $1$ & $\mathbf{30}$ & $\mathbf{171}$ & $2.88\,\mathrm{s}$ \\
+\midrule
+\textbf{Irreducible fake $\RP^4$ $Q^4$ ($22$p)} & $(1,11,44,55,22)$ & $1$ & $18$ & $256$ & $\mathbf{14}$ & $\mathbf{182}$ & $24.3\,\mathrm{s}$ \\
+$Q^4$ random relabeled + \texttt{SEED 777} ($22$p) & $(1,11,44,55,22)$ & $1$ & $18$ & $256$ & $\mathbf{14}$ & $\mathbf{182}$ & $22.8\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Direct un-split bosonic-shadow contractions $B_p(k\,\RP^4)$ of the connected-sum ladder ($k=1\ldots 8$), matching $(2/\Dtot)^k$ identically at both $p=113$ and $p=257$. Over $\C$, the bosonic shadow equals the $2^{-k/2}$-normalized sum over all $2^k$ $\Pinp$ structures on $k\,\RP^4$~\cite[Eq.~(113)]{TKBB23}.}
+\label{tab:ladder}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$k$ & $N_4$ & $w_{\max}$ & $B_{113}$ & $(2/\Dtot)^k \bmod 113$ & $B_{257}$ & $(2/\Dtot)^k \bmod 257$ & Time \\
+\midrule
+$1$ & $4$   & $16$ & $99$  & $99$  & $75$  & $75$  & $0.26\,\mathrm{s}$ \\
+$2$ & $14$  & $16$ & $83$  & $83$  & $228$ & $228$ & $0.71\,\mathrm{s}$ \\
+$3$ & $30$  & $16$ & $81$  & $81$  & $138$ & $138$ & $1.30\,\mathrm{s}$ \\
+$4$ & $46$  & $16$ & $109$ & $109$ & $70$  & $70$  & $1.96\,\mathrm{s}$ \\
+$5$ & $62$  & $16$ & $56$  & $56$  & $110$ & $110$ & $2.68\,\mathrm{s}$ \\
+$6$ & $78$  & $16$ & $7$   & $7$   & $26$  & $26$  & $3.28\,\mathrm{s}$ \\
+$7$ & $94$  & $16$ & $15$  & $15$  & $151$ & $151$ & $3.91\,\mathrm{s}$ \\
+$8$ & $110$ & $16$ & $16$  & $16$  & $17$  & $17$  & $6.05\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Discussion}\label{sec:discussion}
+% ============================================================================
+
+Two lessons stand out for computational $4$-manifold quantum topology. First, \emph{triangulation contraction width matters exponentially more than simplex count}: $22$-pentachoron $Q^4$ initially had cutwidth $28$, whereas $0.30\,\mathrm{s}$ of width-guided $3\to 3$/$4\to 4$ moves lowered its cutwidth to $21$, enabling exact $256$-slice contraction on a laptop; similarly, Burke's $25$-vertex $54$-pentachoron $K3_{v1}$ contracts roughly $22\times$ faster than Regina's $24$-vertex $X_K$ ($0.29\,\mathrm{s}$ vs.\ $7.21\,\mathrm{s}$). Second, combining minimal ideal $T^3$-bundle triangulations ($2$ pentachora for $M_B^\circ$), boundary-locked PL simplification ($4$ pentachora for $N(\RP^2)$), and the proved non-orientable reordering law provides a reusable pipeline for attacking further exotic $4$-manifolds (such as the $m=4$ Cappell--Shaneson family and higher-level super-modular shadows).
+
+% ============================================================================
+\appendix
+\section{Complete \texorpdfstring{$22$-Pentachoron Gluing Table of $Q^4$}{22-Pentachoron Gluing Table of Q4}}\label{app:q4}
+% ============================================================================
+
+Each row $s \in \{0,\dots,21\}$ lists for facets $f = 0,1,2,3,4$ the destination pentachoron $d$ and vertex map $(p(0)p(1)p(2)p(3)p(4))$ sending local vertex $v$ of $s$ to local vertex $p(v)$ of $d$ (with facet $f$ glued to facet $p(f)$).
+
+\begin{center}
+\scriptsize\ttfamily
+\begin{tabular}{rccccc}
+\toprule
+$s$ & $f=0$ & $f=1$ & $f=2$ & $f=3$ & $f=4$ \\
+\midrule
+ 0 &  5:[02314] &  4:[21340] &  2:[10234] &  4:[40123] & 21:[23041] \\
+ 1 &  8:[12340] & 18:[03124] & 10:[23041] &  9:[23401] & 16:[23014] \\
+ 2 &  5:[13204] & 13:[41203] &  0:[10234] &  5:[41023] & 12:[30142] \\
+ 3 & 11:[12403] & 11:[12403] & 12:[21043] & 15:[10342] &  8:[43210] \\
+ 4 & 21:[24301] &  0:[41023] &  0:[12340] & 20:[30412] &  5:[01234] \\
+ 5 &  0:[03124] &  2:[30214] &  2:[21340] & 13:[10423] &  4:[01234] \\
+ 6 &  7:[20314] &  9:[12034] &  7:[13024] &  9:[30214] &  7:[01234] \\
+ 7 &  6:[20314] & 10:[12034] &  6:[13024] & 10:[30214] &  6:[01234] \\
+ 8 &  3:[43210] &  1:[40123] & 18:[43012] &  9:[01234] & 10:[01243] \\
+ 9 &  1:[34012] &  6:[13204] &  6:[20134] &  8:[01234] & 10:[01234] \\
+10 &  1:[24013] &  7:[13204] &  7:[20134] &  8:[01243] &  9:[01234] \\
+11 & 17:[01243] &  3:[30142] &  3:[30142] & 12:[01234] & 13:[01243] \\
+12 &  3:[21043] & 20:[12340] &  2:[12403] & 11:[01234] & 13:[01234] \\
+13 & 20:[01243] &  2:[31240] &  5:[10342] & 11:[01243] & 12:[01234] \\
+14 & 16:[32401] & 21:[30412] & 17:[40312] & 19:[43021] & 19:[43021] \\
+15 & 17:[21430] & 17:[21430] & 16:[01234] & 19:[12403] &  3:[10423] \\
+16 & 18:[21430] & 18:[21430] & 15:[01234] & 14:[34102] &  1:[23014] \\
+17 & 11:[01243] & 15:[41032] & 15:[41032] & 14:[13420] & 18:[01234] \\
+18 &  8:[23410] & 16:[41032] & 16:[41032] &  1:[02314] & 17:[01234] \\
+19 & 15:[30142] & 14:[24310] & 14:[24310] & 20:[01234] & 21:[01243] \\
+20 & 13:[01243] &  4:[13402] & 12:[40123] & 19:[01234] & 21:[01234] \\
+21 & 14:[13402] &  0:[24013] &  4:[34021] & 19:[01243] & 20:[01234] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{AkbulutKirby79}
+S.~Akbulut and R.~Kirby, \emph{Mazur manifolds}, Michigan Math.\ J.\ \textbf{26} (1979), 259--284.
+
+\bibitem{Burke24}
+R.~Burke, \emph{Practical software for triangulating and simplifying $4$-manifolds}, SoCG 2024 / arXiv:2402.15087 (2024).
+
+\bibitem{Regina}
+B.~A.~Burton, R.~Budney, W.~Pettersson, et~al., \emph{Regina: Software for low-dimensional topology}, \url{https://regina-normal.github.io/}, Version~7.4.1.
+
+\bibitem{CS76}
+S.~E.~Cappell and J.~L.~Shaneson, \emph{Some new four-manifolds}, Ann.\ of Math.\ (2) \textbf{104} (1976), 61--72.
+
+\bibitem{CKY97}
+L.~Crane, L.~H.~Kauffman, and D.~N.~Yetter, \emph{State-sum invariants of $4$-manifolds}, J.\ Knot Theory Ramifications \textbf{6} (1997), 177--234.
+
+\bibitem{Cui19}
+S.~X.~Cui, \emph{Four dimensional topological quantum field theories from $G$-crossed braided categories}, Quantum Topol.\ \textbf{10} (2019), 593--676.
+
+\bibitem{Gompf91}
+R.~E.~Gompf, \emph{Killing the Akbulut--Kirby $4$-sphere, with relevance to the Andrews--Curtis and Schoenflies problems}, Topology \textbf{30} (1991), 97--115.
+
+\bibitem{HKT94}
+I.~Hambleton, M.~Kreck, and P.~Teichner, \emph{Nonorientable $4$-manifolds with fundamental group of order $2$}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{344} (1994), 649--665.
+
+\bibitem{Helminen26a}
+J.~Helminen, \emph{A Verified Exact $\F_{113}$ Algebraic Kernel for Four-Dimensional $\SU(2)_6^{\mathrm{even}}$ Super-Modular State Sums, Bistellar Pachner Invariance, and Zero-Axiom Lean~4 Certificates}, preprint (2026).
+
+\bibitem{Hohn26}
+G.~H\"ohn, \emph{Exotic smooth structure detected by a four-dimensional state sum}, arXiv:2612.00066v2 (2026).
+
+\bibitem{JR03}
+W.~Jaco and J.~H.~Rubinstein, \emph{$0$-efficient triangulations of $3$-manifolds}, J.\ Differential Geom.\ \textbf{65} (2003), 61--168.
+
+\bibitem{KirbyTaylor90}
+R.~C.~Kirby and L.~R.~Taylor, \emph{$\mathrm{Pin}$ structures on low-dimensional manifolds}, in \emph{Geometry of Low-Dimensional Manifolds, 2}, LMS Lecture Note Ser.\ \textbf{151}, Cambridge Univ.\ Press, 1990, pp.~177--242.
+
+\bibitem{Kreck84}
+M.~Kreck, \emph{Some closed $4$-manifolds with exotic differentiable structure}, in \emph{Algebraic Topology, Aarhus 1982}, Lecture Notes in Math.\ \textbf{1051}, Springer, 1984, pp.~246--262.
+
+\bibitem{Roberts95}
+J.~Roberts, \emph{Skein theory and Turaev--Viro invariants}, Topology \textbf{34} (1995), 771--787.
+
+\bibitem{RS72}
+C.~P.~Rourke and B.~J.~Sanderson, \emph{Introduction to Piecewise-Linear Topology}, Ergebnisse der Mathematik und ihrer Grenzgebiete, Band~69, Springer, Berlin, 1972.
+
+\bibitem{Stolz88}
+S.~Stolz, \emph{Exotic structures on $4$-manifolds detected by spectral invariants}, Invent.\ Math.\ \textbf{94} (1988), 147--162.
+
+\bibitem{TKBB23}
+S.~Tata, R.~Kobayashi, D.~Bulmash, and M.~Barkeshli, \emph{Anomalies in $(2+1)\mathrm{D}$ fermionic topological phases and $(3+1)\mathrm{D}$ path integrals for fermionic SPTs}, Comm.\ Math.\ Phys.\ \textbf{397} (2023), 199--336 (arXiv:2104.14567).
+
+\end{thebibliography}
+
+\end{document}

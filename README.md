@@ -1,0 +1,3 @@
+# Direct Characteristic-Zero CRT State-Sum Separation of an Irreducible Exotic 4-Manifold
+
+Public manuscript (`main.pdf`, 11 pages, 0 warnings) and standalone C++17/Python characteristic-zero Chinese Remainder Theorem verifiers (`verify_char0_crt_q4.cpp`, `verify_char0_crt_q4.py`) certifying unconditionally in characteristic zero that $B(Q^4) = -B(\mathbb{RP}^4) = -2/\mathcal{D}$ across 15 full-splitting 30-bit Barrucand–Cohn primes × 2 conjugates (30/30 exact channels, 450.00 bits > 422.76 bits analytic Weil bound), explained conceptually via the Stolz $\mathrm{Pin}^+$ $\eta$-invariant sign flip.
